@@ -1,0 +1,5 @@
+gradio>=5.0,<7
+spaces
+langchain>=1.0,<2
+langchain-groq>=1.0,<2
+streamlit>=1.40,<2
