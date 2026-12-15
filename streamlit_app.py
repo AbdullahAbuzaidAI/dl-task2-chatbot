@@ -36,7 +36,11 @@ for _key in (
     if _key not in os.environ and _key in _secrets:
         os.environ[_key] = str(_secrets[_key])
 
-import app  # noqa: E402  (must be imported after the environment is ready)
+try:
+    import app  # noqa: E402  (must be imported after the environment is ready)
+except RuntimeError as exc:
+    st.error(str(exc))
+    st.stop()
 
 
 st.markdown(
@@ -61,18 +65,24 @@ st.caption(
 )
 
 with st.sidebar:
-    st.header("إزاي تستخدمه")
+    st.markdown("### ابدأ من هنا")
+    st.markdown("مساعدك لفهم ومراجعة منهج Deep Learning.")
     st.markdown(
         """
-        1. اكتب اسمك ومستواك في أول رسالة.
-        2. اسأل عن أي مفهوم في المادة.
-        3. جرّب «فاكر اسمي؟» عشان تتأكد إن الذاكرة شغالة.
-        4. لو طلبت شرح بالتفصيل، البوت هيطول معاك.
-        """
+**جرّب أن تسأله:**
+1. اشرح لي Backpropagation ببساطة.
+2. ما الفرق بين SGD و Adam؟
+3. كيف تتعرف CNN على الصور؟
+4. قيّم فهمي في الجزء السابق.
+
+- تقدر تسأل أسئلة متابعة؛ المساعد يتذكر سياق المحادثة الحالية فقط.
+- يقدر ينشئ أسئلة ويصححها.
+- لا تسأل عن موضوع خارج المنهج.
+"""
     )
-    st.divider()
-    st.caption(f"الموديل: `{app.MODEL}`")
-    if st.button("🧹 مسح المحادثة", use_container_width=True):
+    st.caption("💡 الرد بيظهر تدريجيًا (streaming) أثناء التوليد.")
+    st.caption(f"Model: `{app.MODEL}`")
+    if st.button("مسح المحادثة", use_container_width=True):
         st.session_state.messages = []
         st.rerun()
 
