@@ -1,14 +1,3 @@
----
-title: Deep Learning Study Buddy
-emoji: 🧠
-colorFrom: blue
-colorTo: indigo
-sdk: gradio
-app_file: app.py
-pinned: false
-short_description: مساعد مذاكرة Deep Learning بالعربي
----
-
 # 🧠 Deep Learning Study Buddy
 
 مساعد مذاكرة تفاعلي لموضوعات **Deep Learning**، يشرح بالعربية المصرية المبسطة.
