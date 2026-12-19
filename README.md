@@ -13,6 +13,8 @@ short_description: مساعد مذاكرة Deep Learning بالعربي
 
 مساعد مذاكرة تفاعلي لموضوعات **Deep Learning**، يشرح بالعربية المصرية المبسطة.
 
+**النسخة المنشورة:** [ABDUIlAH/dl-task2-chatbot](https://huggingface.co/spaces/ABDUIlAH/dl-task2-chatbot)
+
 ## ماذا يقدم؟
 
 - شرح مفاهيم مثل Neural Networks وBackpropagation وOptimizers وCNNs وLLMs.
@@ -20,12 +22,19 @@ short_description: مساعد مذاكرة Deep Learning بالعربي
 - عرض الرد تدريجيًا باستخدام Streaming.
 - أسئلة متابعة وأمثلة مبسطة للمساعدة على الفهم.
 
-## جرّب أن تسأل
+## ابدأ من هنا
 
-- اشرح لي Backpropagation ببساطة.
-- ما الفرق بين SGD وAdam؟
-- كيف تتعرف CNN على الصور؟
-- اختبر فهمي في الموضوع السابق.
+مساعدك لفهم ومراجعة منهج Deep Learning.
+
+**جرّب أن تسأله:**
+1. اشرح لي Backpropagation ببساطة.
+2. ما الفرق بين SGD و Adam؟
+3. كيف تتعرف CNN على الصور؟
+4. قيّم فهمي في الجزء السابق.
+
+- تقدر تسأل أسئلة متابعة؛ المساعد يتذكر سياق المحادثة الحالية فقط.
+- يقدر ينشئ أسئلة ويصححها.
+- لا تسأل عن موضوع خارج المنهج.
 
 ## التشغيل محليًا
 
@@ -63,7 +72,7 @@ streamlit run streamlit_app.py
 
 ### LangSmith Trace
 
-أضف هنا صورة التتبّع بعد التقاطها من LangSmith.
+![LangSmith trace for dl-task-2](langsmith_trace.png)
 
 ## ملاحظة
 
