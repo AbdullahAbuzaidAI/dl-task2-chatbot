@@ -72,8 +72,5 @@ streamlit run streamlit_app.py
 
 ### LangSmith Trace
 
-![LangSmith trace for dl-task-2](langsmith_trace.png)
+[{"type":"text","text":"**الإجابة:** الـ *gradient descent* (انحدار التدرج) هو خوارزمية لتحديث أوزان الشبكة العصبية بحيث نقلل دالة الخسارة (loss) عن طريق التحرك في اتجاه عكس التدرج (gradient) للـ loss.\n\n### إزاي بيشتغل\n1. **احسب الـ loss** على مجموعة التدريب.  \n2. **احسب التدرج** ∇L (مشتقة الـ loss بالنسبة لكل وزن).  \n3. **حدّث الوزن**:  \n   \\[\n   w \\leftarrow w - \\eta \\, \\nabla L\n   \\]\n   حيث \\(\\eta\\) هو معدل التعلم (learning rate).  \n4. كرّر الخطوات دي لعدد معين من الـ epochs أو لحد ما الـ loss يثبت.\n\n### ليه بنستخدمه؟\n- بيقودنا لأقل قيمة ممكنة للدالة (أو على الأقل لقيمة قريبة منها).  \n- بسيط وسهل التطبيق على أي نموذج differentiable (شبكات عصبية، regression، إلخ).\n\n### مثال بسيط بـ PyTorch\n```python\nimport torch\n\n# بيانات عشوائية\nx = torch.randn(10, 1)\ny = 3 * x + 2 + 0.1 * torch.randn(10, 1)\n\n# نموذج خطي بسيط\nmodel = torch.nn.Linear(1, 1, bias=True)\n\n# خوارزمية الانحدار\noptimizer = torch.optim.SGD(model.parameters(), lr=0.1)  # SGD = stochastic gradient descent\ncriterion = torch.nn.MSELoss()\n\nfor epoch in range(100):\n    optimizer.zero_grad()          # صفر الـ gradients\n    pred = model(x)                # التنبؤ\n    loss = criterion(pred, y)      # حساب الـ loss\n    loss.backward()                # حساب التدرجات\n    optimizer.step()               # تحديث الأوزان\n\nprint(\"الوزن النهائي:\", model.weight.item(),\n      \"الإنحياز النهائي:\", model.bias.item())\n```\n- **Shapes:** `x` و `y` shape = `(10, 1)`.  \n- `model.weight` و `model.bias` هما المتغيرات اللي بنحدّثها كل خطوة.\n\nلو محتاج تفاصيل أكتر عن اختيار الـ learning rate أو أنواع الـ gradient descent (batch, mini‑batch, stochastic) قوللي!"}]
 
-## ملاحظة
-
-المحادثات محفوظة في ذاكرة الجلسة الحالية فقط. مفتاح Groq مطلوب للتشغيل، ويُضاف بأمان من إعدادات المنصة أو متغيرات البيئة.
